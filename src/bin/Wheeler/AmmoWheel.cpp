@@ -26,7 +26,10 @@
 
 static const char* AMMO_WHEEL_POPUP_ID = "##AmmoWheel";
 static const char* AMMO_WHEEL_INI_PATH = "Data\\SKSE\\Plugins\\wheeler\\AmmoWheel.ini";
-static const char* AMMO_KID_INI_PATH = "Data\\SKSE\\Plugins\\wheeler\\AMMO_KID.ini";
+// Wheeler's own ammo preset map (FormID/keyword -> preset), not a Keyword Item Distributor config.
+// Same file the reskin loaders read (AmmoWheelReskin*.cpp: <BasePath>\AMMO_KID.ini, BasePath default
+// below); the package ships it only there. 1.7.1 and earlier pointed one folder up, where no file ships.
+static const char* AMMO_KID_INI_PATH = "Data\\SKSE\\Plugins\\wheeler\\resources\\ammo_wheel\\AMMO_KID.ini";
 
 namespace
 {
@@ -1820,7 +1823,7 @@ void AmmoWheel::LoadKeywordIconDefinitions()
 
 	try {
 		if (!SafeFileExists(AMMO_KID_INI_PATH)) {
-			logger::info("AmmoWheel: No AMMO_KID.ini found, using defaults");
+			logger::info("AmmoWheel: No AMMO_KID.ini found at {}, using defaults", AMMO_KID_INI_PATH);
 			_kidMapsLoaded.store(true, std::memory_order_release);
 			return;
 		}
@@ -1894,7 +1897,7 @@ void AmmoWheel::LoadPresetMappings()
 	
 	try {
 		if (!SafeFileExists(AMMO_KID_INI_PATH)) {
-			logger::info("AmmoWheel PresetSystem: No AMMO_KID.ini found, using defaults");
+			logger::info("AmmoWheel PresetSystem: No AMMO_KID.ini found at {}, using defaults", AMMO_KID_INI_PATH);
 			PresetsLoaded.store(true, std::memory_order_release);
 			return;
 		}

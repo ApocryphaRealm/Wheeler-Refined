@@ -10,6 +10,14 @@ Written as changes happen, not reconstructed afterwards (rule 61). Each version 
 * **failed** - built but crashed or malfunctioned; the number was reclaimed
 * **scratch** - a hypothesis-test build that never held a real number
 
+## 1.7.2 - 2026-12-10 - untested
+
+### Fixed
+- The ammo wheel's per-arrow styles (AMMO_KID.ini, which gives each arrow and bolt its own look) were only half read. The reskin system found the file where the package puts it (SKSE\Plugins\wheeler\resources\ammo_wheel), but the preset-style lookup and the keyword icon lookup looked for it one folder up, where no file ships, so they always fell back to the defaults. All of them now read the one shipped file, and the log names the path if it is ever missing.
+
+### Notes
+- AMMO_KID.ini is Wheeler's own file, not a Keyword Item Distributor config, despite the name. KID 5 reads only Data\KeywordItemDistributor and powerofthree's Config Updater moves only _KID.ini files from the Data folder itself, so neither touches it; leave it where it is (a player's question on the Bugs tab, 2026-12-09).
+
 ## 1.7.1 - 2026-11-12 - working (SE 1.5.97 B-20261123-020202-8699, AE 1.6.1170 B-20261122-234147-89f8, 1.7.104 B-20261122-215553-89c2)
 
 ### Fixed
